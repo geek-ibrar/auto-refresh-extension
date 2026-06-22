@@ -2,6 +2,9 @@
 
 Refresh multiple browser tabs simultaneously at custom intervals. No limits, no subscriptions.
 
+<br/>
+<img src="screenshot.png" width="400px"/>
+
 ## Installation (3 steps)
 
 1. Open Chrome and go to: `chrome://extensions/`
