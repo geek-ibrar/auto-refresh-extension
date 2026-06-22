@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multi-Tab Auto Refresh</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">↻</span>
+        </div>
+        <div>
+          <div class="app-name">Auto Refresh</div>
+          <div class="app-sub">Multi-Tab</div>
+        </div>
+      </div>
+      <button class="btn-stop-all" id="stopAllBtn" title="Stop all refreshes">
+        ✕ Stop All
+      </button>
+    </header>
+
+    <!-- Add Tab Section -->
+    <section class="add-section">
+      <div class="section-label">ADD TAB TO REFRESH</div>
+
+      <!-- Tab Selector -->
+      <div class="field-group">
+        <label class="field-label">Select Tab</label>
+        <div class="tab-selector-wrap">
+          <select id="tabSelect" class="tab-select">
+            <option value="">Loading tabs...</option>
+          </select>
+          <button class="btn-current" id="useCurrentBtn" title="Use current tab">Current</button>
+        </div>
+      </div>
+
+      <!-- Interval Input -->
+      <div class="field-group">
+        <label class="field-label">Refresh Every</label>
+        <div class="interval-row">
+          <input type="number" id="intervalValue" class="interval-input" value="30" min="1" max="86400" />
+          <select id="intervalUnit" class="unit-select">
+            <option value="1">Seconds</option>
+            <option value="60" selected>Minutes</option>
+            <option value="3600">Hours</option>
+          </select>
+          <button class="btn-add" id="addBtn">Add</button>
+        </div>
+      </div>
+
+      <!-- Quick presets -->
+      <div class="presets">
+        <span class="presets-label">Quick:</span>
+        <button class="preset-btn" data-seconds="10">10s</button>
+        <button class="preset-btn" data-seconds="30">30s</button>
+        <button class="preset-btn" data-seconds="60">1m</button>
+        <button class="preset-btn" data-seconds="300">5m</button>
+        <button class="preset-btn" data-seconds="600">10m</button>
+        <button class="preset-btn" data-seconds="1800">30m</button>
+      </div>
+    </section>
+
+    <!-- Active Refreshes -->
+    <section class="active-section">
+      <div class="section-label">
+        ACTIVE REFRESHES
+        <span class="active-count" id="activeCount">0</span>
+      </div>
+      <div id="activeList" class="active-list">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">↻</div>
+          <div class="empty-text">No active refreshes</div>
+          <div class="empty-sub">Add a tab above to get started</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
